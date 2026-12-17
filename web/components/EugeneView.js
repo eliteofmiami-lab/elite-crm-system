@@ -240,15 +240,21 @@ function LogCall({ card, userEmail, reload }) {
 const TIER_KEYWORDS = {
   Large: ["escalade","suburban","tahoe","yukon","expedition","navigator","silverado","sierra",
           "f150","f-150","f250","ram","tundra","sprinter","g63","gle","gls","x7","range rover",
-          "hummer","cybertruck","r1s","r1t","palisade","telluride","sequoia","armada","raptor","denali","cayenne"],
-  Medium: ["model y","model x","macan","x5","x6","q7","q8","rsq8","urus","levante",
+          "hummer","cybertruck","r1s","r1t","palisade","telluride","sequoia","armada","raptor","denali","cayenne","x6","q7","q8"],
+  Medium: ["model y","model x","macan","x5","rsq8","urus","levante",
            "gv80","gv70","xt5","lyriq","highlander","4runner","grand cherokee","wrangler",
            "explorer","bronco","santa fe","sorento","rx350","rx 350","gx550","defender","bentayga","cullinan"],
   Compact: ["miata","mini","golf","gti","civic","corolla","elantra","jetta","kona","venue",
             "hr-v","hrv","crosstrek","fiat","500","smart","spark","rio","yaris","bolt"],
 };
+const YEAR_LARGE = { minYear: 2026, keywords: ["macan","x5"] }; // geração nova é maior → Large (mesma regra do site)
 function tierFor(c) {
   const t = ((c.title || "") + " " + (c.why || "")).toLowerCase();
+  const yrs = (t.match(/\b20[2-9][0-9]\b/g) || []).map(Number);
+  if (yrs.length && Math.max(...yrs) >= YEAR_LARGE.minYear) {
+    const toks = " " + t.replace(/[^a-z0-9 ]/g, " ") + " ";
+    if (YEAR_LARGE.keywords.some((k) => toks.includes(" " + k + " "))) return "Large";
+  }
   for (const [tier, kws] of Object.entries(TIER_KEYWORDS)) {
     if (kws.some((k) => t.includes(k))) return tier;
   }

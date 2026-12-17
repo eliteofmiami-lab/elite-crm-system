@@ -28,6 +28,12 @@ def tier_for(text):
     if _tiers_kw is None:
         _tiers_kw = json.load(open(_ROOT / "config" / "vehicle_tiers.json"))
     t = (text or "").lower()
+    yl = _tiers_kw.get("_year_large") or {}
+    years = [int(y) for y in re.findall(r"\b(20[2-9][0-9])\b", t)]
+    if yl and years and max(years) >= int(yl.get("min_year", 9999)):
+        toks = " " + re.sub(r"[^a-z0-9 ]", " ", t) + " "
+        if any(" %s " % k in toks for k in yl.get("keywords", [])):
+            return "Large"  # geração nova (MY2026+) do Macan/X5 é maior
     for tier in ("Large", "Medium", "Compact"):
         if any(k in t for k in _tiers_kw.get(tier, [])):
             return tier
