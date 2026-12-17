@@ -240,8 +240,8 @@ function LogCall({ card, userEmail, reload }) {
 const TIER_KEYWORDS = {
   Large: ["escalade","suburban","tahoe","yukon","expedition","navigator","silverado","sierra",
           "f150","f-150","f250","ram","tundra","sprinter","g63","gle","gls","x7","range rover",
-          "hummer","cybertruck","r1s","r1t","palisade","telluride","sequoia","armada","raptor","denali"],
-  Medium: ["cayenne","model y","model x","macan","x5","x6","q7","q8","rsq8","urus","levante",
+          "hummer","cybertruck","r1s","r1t","palisade","telluride","sequoia","armada","raptor","denali","cayenne"],
+  Medium: ["model y","model x","macan","x5","x6","q7","q8","rsq8","urus","levante",
            "gv80","gv70","xt5","lyriq","highlander","4runner","grand cherokee","wrangler",
            "explorer","bronco","santa fe","sorento","rx350","rx 350","gx550","defender","bentayga","cullinan"],
   Compact: ["miata","mini","golf","gti","civic","corolla","elantra","jetta","kona","venue",
